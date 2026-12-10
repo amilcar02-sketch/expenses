@@ -171,6 +171,21 @@
 const $=id=>document.getElementById(id);
 const accounts=['Promerica','Banreserva','AMEX','Next','Bonos'];
 const categories=['Supermercado','Restaurante','Shopping','Salud','Molly','Vehiculo','Entretenimiento','Gastos Fijos','Casa','Padel','Ingreso'];
+const categoryIcons={
+  'Supermercado':'🛒',
+  'Restaurante':'🍽️',
+  'Shopping':'🛍️',
+  'Salud':'🩺',
+  'Molly':'🐾',
+  'Vehiculo':'🚗',
+  'Entretenimiento':'🎬',
+  'Gastos Fijos':'📌',
+  'Casa':'🏠',
+  'Padel':'🎾',
+  'Ingreso':'💰',
+  'Ajuste':'⚙️'
+};
+const categoryLabel=name=>(categoryIcons[name]?categoryIcons[name]+'  ':'')+name;
 const legacy='Sin cuenta';
 const key='mi-balance-rd-v1-backup-2026-12-09';
 const rate=61;
@@ -260,6 +275,12 @@ function options(select,choices){
   for(const name of choices)select.add(new Option(name,name));
   select.value=choices.includes(selected)?selected:'';
 }
+function categoryOptions(select,choices){
+  const selected=select.value;
+  while(select.options.length>1)select.remove(1);
+  for(const name of choices)select.add(new Option(categoryLabel(name),name));
+  select.value=choices.includes(selected)?selected:'';
+}
 function pencilButton(name){
   const pencil=button('',()=>openAdjustment(name));
   pencil.className='icon';
@@ -321,7 +342,7 @@ function render(){
   for(const {e,balance} of visible){
     const item=el('article','entry'), row=el('div','row'), left=el('div'), right=el('div');
     const date=e.date.split('-').reverse().join('/');
-    left.append(el('h3','',e.category),el('small','',e.account+' · '+date));
+    left.append(el('h3','',categoryLabel(e.category)),el('small','',e.account+' · '+date));
     if(e.description)left.append(el('div','muted',e.description));
     right.append(el('b',e.type==='ingreso'?'positive':'negative',(e.type==='ingreso'?'+':'−')+money(e.amount)));
     if(e.currency==='USD')right.append(el('div','muted',money(e.original,'USD')+' × '+rate));
@@ -351,7 +372,7 @@ function openTransaction(e){
   $('amount').value=e?number.format(e.original/100):'';
   $('date').value=e?.date??today();
   const existingCategory=e?.category;
-  options($('category'),existingCategory&&!categories.includes(existingCategory)?[...categories,existingCategory]:categories);
+  categoryOptions($('category'),existingCategory&&!categories.includes(existingCategory)?[...categories,existingCategory]:categories);
   $('category').value=existingCategory??'';
   $('description').value=e?.description??'';
   msg('transaction-title',e?'Editar transacción':'Nueva transacción');
@@ -420,7 +441,7 @@ function buildQuickOptions(){
     })
   );
 
-  $('quick-category-options').replaceChildren(...categories.map(name=>quickOption(name,name,value=>{
+  $('quick-category-options').replaceChildren(...categories.map(name=>quickOption(categoryLabel(name),name,value=>{
     quickState.category=value;
     quickState.date=today();
     $('quick-date').value=quickState.date;
