@@ -8,6 +8,43 @@
 :root{color-scheme:dark;--base:#10182d;--panel:#19233e;--edge:#354265;--text:#f4f5ff;--soft:#b7c1db;--aqua:#77f0db;--purple:#cfbcff;--rose:#ffb4ca;font:16px system-ui,-apple-system,sans-serif;color:var(--text);background:var(--base)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#302651,transparent 55%),var(--base)}main{max-width:590px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}h1{font-size:29px;letter-spacing:-.04em;margin:0 0 18px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0}.panel,.account{border:1px solid var(--edge);border-radius:20px;background:var(--panel);padding:16px;min-width:0}.hero{background:linear-gradient(125deg,#153743,#202c4c 54%,#392d62);padding:21px;box-shadow:0 12px 36px #080e2366}.hero strong{font-size:clamp(28px,8vw,42px);letter-spacing:-.045em;margin:4px 0 14px;display:block;overflow-wrap:anywhere}.metrics,.accounts,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics{border-top:1px solid #93a8cf55;padding-top:12px}.metrics b{display:block;overflow-wrap:anywhere}.muted,small{color:var(--soft);font-size:13px}.positive{color:var(--aqua)}.negative{color:var(--rose)}section+section{margin-top:22px}.account{padding:12px;background:linear-gradient(145deg,#1a2a46,#24213f)}.account .row{gap:4px}.account strong{display:block;margin-top:3px;overflow-wrap:anywhere;color:var(--aqua)}.account strong.negative{color:var(--rose)}.row,.actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.actions{flex-wrap:wrap;justify-content:flex-start}.row>div{min-width:0}.icon{min-width:38px;min-height:38px;padding:4px;color:var(--purple);background:#cfbcff19;border:1px solid #cfbcff36}.icon svg{display:block;margin:auto}.panel .row h2{margin:0}.filters{margin-top:12px}.entry{padding:12px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}.entry:first-child{margin-top:12px}.entry:last-child{padding-bottom:0}.entry .row{align-items:start}.entry .row>div:last-child{text-align:right;max-width:52%}.entry .actions{margin-top:7px}.entry button,footer button{font-size:13px;padding:7px 10px}button,input,select{font:inherit}button{cursor:pointer;color:var(--text);background:#2a3659;border:0;border-radius:11px;padding:10px 13px;font-weight:650}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}footer{margin-top:16px}footer p{margin-bottom:7px}.dock{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#10182de8;backdrop-filter:blur(14px);border-top:1px solid var(--edge)}.primary{color:#102637;background:linear-gradient(105deg,#78f2d8,#bfa7ff);min-height:46px}.dock button{width:min(100%,525px);display:flex;align-items:center;justify-content:center;gap:8px}.dock span{font-size:24px;line-height:1}dialog{color:var(--text);background:#19233e;border:1px solid var(--edge);border-radius:21px;width:min(calc(100% - 24px),460px);max-height:calc(100% - 24px);padding:17px;overflow:auto}dialog::backdrop{background:#070b1fcc}dialog h2{margin:0}dialog .primary{width:100%;margin-top:12px}label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}input,select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 9px;color:var(--text);border:1px solid #4d5a7b;border-radius:9px;background:#101a32;font-size:16px}input[type=date]{appearance:none;-webkit-appearance:none}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.25em}.wide{grid-column:1/-1}.fields{margin-top:12px}.feedback{color:var(--aqua);font-size:14px;margin:9px 0 0}.feedback:empty{display:none}.info{margin:8px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
 .account{position:relative}.account-open{display:block;width:100%;padding:0;text-align:left;background:transparent}.account-open .account-name{display:block;font-size:15px;min-height:28px;padding-right:41px;margin-bottom:3px;overflow-wrap:anywhere}.account .icon{position:absolute;top:10px;right:10px}.detail-nav{justify-content:flex-start;margin-bottom:14px}.detail-nav button{color:var(--purple)}.hero .icon{flex-shrink:0}#history-panel{margin-top:22px}
+
+.dock-actions{width:min(100%,525px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dock-actions button{width:100%;min-height:48px;font-size:13px;font-weight:650;line-height:1.2}
+.quick-button{
+  color:var(--text);
+  background:#263253;
+  border:1px solid #56658a;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font:inherit;
+  font-weight:650;
+  font-size:13px;
+  line-height:1.2;
+}
+.quick-wrap{display:grid;gap:14px;margin-top:14px}
+.quick-progress{display:flex;gap:6px}
+.quick-progress span{height:5px;flex:1;border-radius:999px;background:#33415f}
+.quick-progress span.active{background:var(--aqua)}
+.quick-step{display:grid;gap:12px}
+.quick-step h3{font-size:20px;margin:0}
+.quick-step p{margin:0}
+.quick-options{display:grid;gap:9px}
+.quick-option{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:12px 14px;text-align:left;background:#111b33;border:1px solid #455270;border-radius:12px}
+.quick-option:hover{background:#172440}
+.quick-option.selected{border-color:var(--aqua);background:#17353d}
+.quick-option .check{color:var(--aqua);font-weight:800}
+.quick-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.quick-actions button{width:100%;height:48px;min-height:48px;margin:0;padding:10px 12px;display:flex;align-items:center;justify-content:center}
+.quick-summary{border:1px solid var(--edge);background:#111b33;border-radius:14px;padding:14px;display:grid;gap:7px}
+.quick-success{text-align:center;padding:8px 0}
+.quick-success .success-icon{font-size:42px}
+.quick-success h3{font-size:21px;margin:8px 0}
+.quick-date-note{font-size:13px;color:var(--soft)}
+@media (max-width:420px){.dock-actions{grid-template-columns:1fr 1fr;gap:8px}.dock-actions button{padding:10px 8px;font-size:12px}}
+
 </style>
 </head>
 <body><main>
@@ -25,7 +62,12 @@
 <div id="history"></div><p class="muted" id="empty">Aquí aparecerán tus movimientos.</p></section>
 <footer><p class="muted">Los datos se guardan en este navegador.</p><div class="actions"><button type="button" id="backup">Descargar respaldo</button><button type="button" id="restore">Importar respaldo</button><input type="file" id="file" accept=".json,application/json" hidden></div></footer>
 </main>
-<div class="dock"><button class="primary" type="button" id="add"><span aria-hidden="true">+</span> Agregar transacción</button></div>
+<div class="dock">
+      <div class="dock-actions">
+        <button class="primary" type="button" id="add"><span aria-hidden="true">+</span> Add transaction</button>
+        <button class="quick-button" type="button" id="quick-add">Quick add</button>
+      </div>
+    </div>
 <dialog id="transaction" aria-labelledby="transaction-title">
 <form id="transaction-form">
 <div class="row"><h2 id="transaction-title">Nueva transacción</h2><button type="button" data-close="transaction">Cerrar</button></div>
@@ -40,6 +82,83 @@
 <label class="wide">Descripción opcional<input id="description" maxlength="120" placeholder="Ej. Compra de la semana"></label>
 </div><button class="primary" id="save-transaction">Guardar transacción</button><p class="feedback" id="transaction-status" role="status"></p>
 </form></dialog>
+
+<dialog id="quick-transaction" aria-labelledby="quick-title">
+  <div class="row">
+    <h2 id="quick-title">Quick add</h2>
+    <button type="button" data-close="quick-transaction">Cerrar</button>
+  </div>
+
+  <div class="quick-wrap">
+    <div class="quick-progress" aria-label="Progreso">
+      <span id="qp1"></span><span id="qp2"></span><span id="qp3"></span>
+      <span id="qp4"></span><span id="qp5"></span><span id="qp6"></span>
+    </div>
+
+    <section class="quick-step" id="quick-step-amount">
+      <p class="muted">Paso 1 de 6</p>
+      <h3>Monto</h3>
+      <label>¿Cuánto gastaste?
+        <input id="quick-amount" type="text" inputmode="decimal" placeholder="0.00" maxlength="24" autocomplete="off">
+      </label>
+      <button class="primary" type="button" id="quick-amount-next">Continuar</button>
+      <p class="feedback" id="quick-amount-status" role="status"></p>
+    </section>
+
+    <section class="quick-step" id="quick-step-account" hidden>
+      <p class="muted">Paso 2 de 6</p>
+      <h3>Cuenta</h3>
+      <p class="muted">Selecciona la cuenta o tarjeta. Al tocarla, avanzas automáticamente.</p>
+      <div class="quick-options" id="quick-account-options"></div>
+    </section>
+
+    <section class="quick-step" id="quick-step-currency" hidden>
+      <p class="muted">Paso 3 de 6</p>
+      <h3>Moneda</h3>
+      <p class="muted">Selecciona la moneda. Al tocarla, avanzas automáticamente.</p>
+      <div class="quick-options" id="quick-currency-options"></div>
+    </section>
+
+    <section class="quick-step" id="quick-step-category" hidden>
+      <p class="muted">Paso 4 de 6</p>
+      <h3>Categoría</h3>
+      <p class="muted">Selecciona una categoría. Al tocarla, avanzas automáticamente.</p>
+      <div class="quick-options" id="quick-category-options"></div>
+    </section>
+
+    <section class="quick-step" id="quick-step-date" hidden>
+      <p class="muted">Paso 5 de 6</p>
+      <h3>Fecha</h3>
+      <label>Fecha de la transacción
+        <input id="quick-date" type="date">
+      </label>
+      <p class="quick-date-note">Se coloca hoy automáticamente. Solo cámbiala si corresponde.</p>
+      <button class="primary" type="button" id="quick-date-next">Continuar</button>
+    </section>
+
+    <section class="quick-step" id="quick-step-description" hidden>
+      <p class="muted">Paso 6 de 6</p>
+      <h3>Descripción <span class="muted">(opcional)</span></h3>
+      <label>Descripción
+        <input id="quick-description" maxlength="120" placeholder="Ej. Cena con amigos">
+      </label>
+      <div class="quick-summary" id="quick-summary"></div>
+      <button class="primary" type="button" id="quick-save">Guardar transacción</button>
+      <p class="feedback" id="quick-status" role="status"></p>
+    </section>
+
+    <section class="quick-step quick-success" id="quick-step-success" hidden>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h3>Transacción agregada correctamente</h3>
+      <div class="quick-summary" id="quick-success-summary"></div>
+      <div class="quick-actions">
+        <button class="primary" type="button" id="quick-again">Añadir otra</button>
+        <button type="button" id="quick-done">Cerrar</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+
 <dialog id="adjustment" aria-labelledby="adjustment-title"><form id="adjustment-form">
 <div class="row"><h2 id="adjustment-title">Editar saldo</h2><button type="button" data-close="adjustment">Cerrar</button></div>
 <p class="muted" id="old-balance"></p>
@@ -53,13 +172,14 @@ const $=id=>document.getElementById(id);
 const accounts=['Promerica','Banreserva','AMEX','Next','Bonos'];
 const categories=['Supermercado','Restaurante','Shopping','Salud','Molly','Vehiculo','Entretenimiento','Gastos Fijos','Casa','Padel','Ingreso'];
 const legacy='Sin cuenta';
-const key='mi-balance-rd-v1';
+const key='mi-balance-rd-v1-backup-2026-12-09';
 const rate=61;
 const limit=99999999999900;
 const currencySymbol={DOP:'RD$',USD:'US$'};
 const number=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=(value,currency='DOP')=>(value<0?'−':'')+currencySymbol[currency]+' '+number.format(Math.abs(value)/100);
-const blank=()=>({version:2,initial:0,entries:[]});
+const embeddedBackup={"version":2,"initial":0,"entries":[{"id":"b6675324-da8c-4c0d-8b0e-eb8bfc7c08ee","account":"Promerica","type":"ingreso","currency":"DOP","original":3500000,"amount":3500000,"date":"2026-11-27","category":"Ajuste","description":"Saldo ajustado a RD$ 35,000.00","adjustment":true},{"id":"b881c845-5746-4864-a366-6e0b9c718164","account":"Promerica","type":"gasto","currency":"USD","original":50000,"amount":3050000,"date":"2026-11-27","category":"Shopping","description":"Amazon","adjustment":false},{"id":"9a550d62-f9d2-490c-b513-99c2854df6e8","account":"Promerica","type":"gasto","currency":"DOP","original":92300,"amount":92300,"date":"2026-11-27","category":"Supermercado","description":"Bravo","adjustment":false},{"id":"69c2eb7b-c5c6-46e9-87a7-19e1ab2985b6","account":"Promerica","type":"gasto","currency":"DOP","original":85000,"amount":85000,"date":"2026-11-27","category":"Gastos Fijos","description":"Lavanderia","adjustment":false},{"id":"90166883-29f2-406b-ad11-146702b18cdc","account":"Next","type":"ingreso","currency":"DOP","original":6000,"amount":6000,"date":"2026-11-27","category":"Ajuste","description":"Saldo ajustado a RD$ 60.00","adjustment":true},{"id":"fc1e631e-5a65-4c0c-96a5-d5804b8b5100","account":"Bonos","type":"ingreso","currency":"DOP","original":8600000,"amount":8600000,"date":"2026-11-27","category":"Ajuste","description":"Saldo ajustado a RD$ 86,000.00","adjustment":true},{"id":"9613d621-7d76-491a-9efe-b74f949800cd","account":"Bonos","type":"gasto","currency":"DOP","original":600000,"amount":600000,"date":"2026-11-27","category":"Supermercado","description":"","adjustment":false},{"id":"b4de0cd8-71b6-4843-a29d-4d3d4f673573","account":"Promerica","type":"ingreso","currency":"DOP","original":3050000,"amount":3050000,"date":"2026-11-27","category":"Ingreso","description":"","adjustment":false},{"id":"e929db99-ed1f-40da-9959-c4409fb73ddd","account":"Promerica","type":"gasto","currency":"USD","original":1199,"amount":73139,"date":"2026-11-27","category":"Shopping","description":"Spotify","adjustment":false},{"id":"1904d633-9153-471e-8fc5-8f0fca48a274","account":"Promerica","type":"gasto","currency":"DOP","original":4100,"amount":4100,"date":"2026-11-27","category":"Supermercado","description":"Supermercados","adjustment":false},{"id":"bfcda17f-e094-4a52-92cf-1da13e5c2b29","account":"Banreserva","type":"gasto","currency":"DOP","original":710400,"amount":710400,"date":"2026-11-27","category":"Entretenimiento","description":"","adjustment":false},{"id":"8dc6e926-9269-4401-951f-9bbcce178ed6","account":"Bonos","type":"ingreso","currency":"DOP","original":100000,"amount":100000,"date":"2026-11-28","category":"Ajuste","description":"Saldo ajustado a RD$ 81,000.00","adjustment":true},{"id":"3405c32f-653b-4eab-93f4-5f75cd1e2b4d","account":"Promerica","type":"gasto","currency":"DOP","original":160000,"amount":160000,"date":"2026-11-28","category":"Padel","description":"","adjustment":false},{"id":"c40c7804-9f77-4ad0-a3c4-3b01cce1a79a","account":"Promerica","type":"gasto","currency":"DOP","original":32000,"amount":32000,"date":"2026-11-28","category":"Padel","description":"","adjustment":false},{"id":"652203b0-74c1-48f3-a4f8-33b75a7321b4","account":"Promerica","type":"gasto","currency":"DOP","original":50000,"amount":50000,"date":"2026-11-29","category":"Restaurante","description":"","adjustment":false},{"id":"e45e0ea4-3394-4d71-a6c4-3f093a98f73b","account":"Promerica","type":"gasto","currency":"DOP","original":37500,"amount":37500,"date":"2026-11-29","category":"Restaurante","description":"","adjustment":false},{"id":"0753a1d8-6139-434e-8a48-2e37c5592e90","account":"Promerica","type":"gasto","currency":"DOP","original":30000,"amount":30000,"date":"2026-11-29","category":"Restaurante","description":"","adjustment":false},{"id":"fb0a9c30-30d3-4550-8583-4b23b85a6d7d","account":"Promerica","type":"gasto","currency":"DOP","original":45000,"amount":45000,"date":"2026-11-29","category":"Restaurante","description":"","adjustment":false},{"id":"2bcab834-b3f7-434a-acb8-5fec03acd64b","account":"Promerica","type":"gasto","currency":"DOP","original":359000,"amount":359000,"date":"2026-11-29","category":"Restaurante","description":"","adjustment":false},{"id":"8c913cfb-296e-43fe-b413-b75ceda5aa61","account":"Promerica","type":"gasto","currency":"DOP","original":217100,"amount":217100,"date":"2026-12-01","category":"Gastos Fijos","description":"Pago celular","adjustment":false},{"id":"3d118eab-e685-4721-83f7-798b90c5ddcf","account":"Promerica","type":"gasto","currency":"DOP","original":37500,"amount":37500,"date":"2026-12-01","category":"Shopping","description":"","adjustment":false},{"id":"1cc3eb35-2051-4386-a6d9-d50ab33241d2","account":"Promerica","type":"gasto","currency":"DOP","original":131700,"amount":131700,"date":"2026-12-01","category":"Molly","description":"","adjustment":false},{"id":"bad9a2bf-9265-4d5e-bb38-77f9a86789db","account":"Promerica","type":"gasto","currency":"DOP","original":55500,"amount":55500,"date":"2026-12-03","category":"Restaurante","description":"","adjustment":false},{"id":"cf2d8574-5389-4d5c-b383-fe213d659e3e","account":"Promerica","type":"gasto","currency":"DOP","original":204900,"amount":204900,"date":"2026-12-03","category":"Shopping","description":"","adjustment":false},{"id":"b3721c55-46e8-430e-8dbf-ba095918b46a","account":"Promerica","type":"gasto","currency":"DOP","original":204900,"amount":204900,"date":"2026-12-05","category":"Shopping","description":"Tupaq","adjustment":false},{"id":"35aed4eb-1152-4c3f-bffd-52c6b9512b7b","account":"Promerica","type":"gasto","currency":"USD","original":2799,"amount":170739,"date":"2026-12-05","category":"Shopping","description":"","adjustment":false},{"id":"1396a1f9-d2cd-46d7-b4ac-c662b98ba9b9","account":"Promerica","type":"gasto","currency":"DOP","original":208200,"amount":208200,"date":"2026-12-06","category":"Restaurante","description":"","adjustment":false},{"id":"e9e3b00f-9be5-444b-ad9c-a545b5022124","account":"Next","type":"gasto","currency":"DOP","original":897,"amount":897,"date":"2026-12-06","category":"Vehiculo","description":"Gas Veronica","adjustment":false},{"id":"f851b931-37ac-4a07-963a-d2625e5fb93d","account":"Bonos","type":"gasto","currency":"DOP","original":1000000,"amount":1000000,"date":"2026-12-07","category":"Ajuste","description":"Saldo ajustado a RD$ 71,000.00","adjustment":true},{"id":"cd54bc04-2aa0-4318-a7cb-62867f58b9f6","account":"Promerica","type":"gasto","currency":"DOP","original":73700,"amount":73700,"date":"2026-12-07","category":"Salud","description":"","adjustment":false},{"id":"e835c8bf-381b-4914-a218-970fb681fe17","account":"Promerica","type":"gasto","currency":"DOP","original":61100,"amount":61100,"date":"2026-12-07","category":"Shopping","description":"Tupaq","adjustment":false},{"id":"e0350dad-773c-484c-bf78-5fa1c79e3c40","account":"Promerica","type":"gasto","currency":"USD","original":8000,"amount":488000,"date":"2026-12-08","category":"Shopping","description":"Membresia PS5","adjustment":false},{"id":"539f5d67-7f1a-4f0e-b8d6-69dce57c216c","account":"Promerica","type":"gasto","currency":"DOP","original":21500,"amount":21500,"date":"2026-12-08","category":"Shopping","description":"Tupaq","adjustment":false},{"id":"9b194a4b-73c4-46f8-85b3-2f752201869a","account":"Next","type":"gasto","currency":"DOP","original":600,"amount":600,"date":"2026-12-09","category":"Vehiculo","description":"","adjustment":false},{"id":"316d87ff-6c3f-4f64-a021-e62777e41dcb","account":"Next","type":"gasto","currency":"DOP","original":1035,"amount":1035,"date":"2026-12-09","category":"Vehiculo","description":"","adjustment":false}]};
+const blank=()=>typeof structuredClone==='function'?structuredClone(embeddedBackup):JSON.parse(JSON.stringify(embeddedBackup));
 let data=blank(), editing=null, adjusting=null, selectedAccount=null, readable=true;
 const msg=(id,text='')=>{$(id).textContent=text};
 const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2);
@@ -87,7 +207,7 @@ function normalize(raw){
   });
   return {version:2,initial:raw.initial,entries};
 }
-try{const raw=localStorage.getItem(key);if(raw)data=normalize(JSON.parse(raw))}
+try{const raw=localStorage.getItem(key);if(raw)data=normalize(JSON.parse(raw));else{data=normalize(blank());localStorage.setItem(key,JSON.stringify(data))}}
 catch{readable=false;msg('status','No se pudieron leer los datos guardados. Puedes importar un respaldo.')}
 function persist(next,statusId='status',recover=false){
   try{
@@ -256,6 +376,150 @@ function previewAdjustment(){
   const delta=target===null?0:target-accountBalance(adjusting);
   msg('difference',target===null?'Ingresa el nuevo saldo.':delta===0?'El saldo no cambia.':'Se registrará un ajuste de '+money(Math.abs(delta))+' como '+(delta>0?'ingreso.':'gasto.'));
 }
+
+const quickState={amount:null,account:'',currency:'',category:'',date:'',description:''};
+const quickStepIds=['amount','account','currency','category','date','description'];
+
+function setQuickStep(name){
+  for(const step of quickStepIds){
+    $('quick-step-'+step).hidden=step!==name;
+  }
+  $('quick-step-success').hidden=true;
+  const index=quickStepIds.indexOf(name);
+  for(let i=0;i<6;i++)$('qp'+(i+1)).classList.toggle('active',i<=index);
+  if(name==='amount')setTimeout(()=>$('quick-amount').focus(),0);
+  if(name==='description'){updateQuickSummary();setTimeout(()=>$('quick-description').focus(),0)}
+}
+
+function quickOption(label,value,onSelect){
+  const b=el('button','quick-option');
+  b.type='button';
+  const text=el('span','',label);
+  const mark=el('span','check','');
+  b.append(text,mark);
+  b.addEventListener('click',()=>{
+    onSelect(value);
+  });
+  return b;
+}
+
+function buildQuickOptions(){
+  $('quick-account-options').replaceChildren(...accounts.map(name=>quickOption(name,name,value=>{
+    quickState.account=value;
+    setQuickStep('currency');
+  })));
+
+  $('quick-currency-options').replaceChildren(
+    quickOption('DOP · Pesos dominicanos','DOP',value=>{
+      quickState.currency=value;
+      setQuickStep('category');
+    }),
+    quickOption('USD · Dólares','USD',value=>{
+      quickState.currency=value;
+      setQuickStep('category');
+    })
+  );
+
+  $('quick-category-options').replaceChildren(...categories.map(name=>quickOption(name,name,value=>{
+    quickState.category=value;
+    quickState.date=today();
+    $('quick-date').value=quickState.date;
+    setQuickStep('date');
+  })));
+}
+
+function resetQuick(){
+  quickState.amount=null;
+  quickState.account='';
+  quickState.currency='';
+  quickState.category='';
+  quickState.date=today();
+  quickState.description='';
+  $('quick-amount').value='';
+  $('quick-date').value=quickState.date;
+  $('quick-description').value='';
+  msg('quick-amount-status');
+  msg('quick-status');
+  setQuickStep('amount');
+}
+
+function openQuick(){
+  buildQuickOptions();
+  resetQuick();
+  $('quick-transaction').showModal();
+}
+
+function updateQuickSummary(){
+  const displayAmount=quickState.amount?money(quickState.amount,quickState.currency||'DOP'):'';
+  $('quick-summary').replaceChildren(
+    el('div','',displayAmount),
+    el('small','',[
+      quickState.account,
+      quickState.currency,
+      quickState.category,
+      quickState.date?quickState.date.split('-').reverse().join('/'):''
+    ].filter(Boolean).join(' · '))
+  );
+}
+
+$('quick-add').addEventListener('click',openQuick);
+$('quick-amount').addEventListener('input',event=>formatInput(event.target,false));
+$('quick-amount-next').addEventListener('click',()=>{
+  const amount=parse($('quick-amount'));
+  if(!(amount>0)){msg('quick-amount-status','Ingresa un monto mayor que cero.');return}
+  quickState.amount=amount;
+  msg('quick-amount-status');
+  setQuickStep('account');
+});
+$('quick-date-next').addEventListener('click',()=>{
+  const value=$('quick-date').value;
+  if(!validDate(value)){msg('quick-status','Selecciona una fecha válida.');return}
+  quickState.date=value;
+  setQuickStep('description');
+});
+$('quick-description').addEventListener('input',()=>{
+  quickState.description=$('quick-description').value.trim();
+});
+$('quick-save').addEventListener('click',()=>{
+  quickState.description=$('quick-description').value.trim();
+  if(!(quickState.amount>0)||!quickState.account||!quickState.currency||!quickState.category||!validDate(quickState.date)){
+    msg('quick-status','Falta información para guardar la transacción.');
+    return;
+  }
+  const original=quickState.amount;
+  const entry={
+    id:uid(),
+    account:quickState.account,
+    type:'gasto',
+    currency:quickState.currency,
+    original,
+    amount:original*(quickState.currency==='USD'?rate:1),
+    date:quickState.date,
+    category:quickState.category,
+    description:quickState.description,
+    adjustment:false
+  };
+  if(persist({...data,entries:[...data.entries,entry]},'quick-status')){
+    const displayAmount=money(original,quickState.currency);
+    $('quick-success-summary').replaceChildren(
+      el('strong','',displayAmount),
+      el('small','',[
+        quickState.account,
+        quickState.currency,
+        quickState.category,
+        quickState.date.split('-').reverse().join('/')
+      ].join(' · ')),
+      quickState.description?el('div','muted',quickState.description):el('span','','')
+    );
+    for(const step of quickStepIds)$('quick-step-'+step).hidden=true;
+    $('quick-step-success').hidden=false;
+    for(let i=1;i<=6;i++)$('qp'+i).classList.add('active');
+    msg('status','Transacción guardada.');
+  }
+});
+$('quick-again').addEventListener('click',resetQuick);
+$('quick-done').addEventListener('click',()=>$('quick-transaction').close());
+
 $('add').addEventListener('click',()=>openTransaction());
 $('back').addEventListener('click',()=>viewAccount(null));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
