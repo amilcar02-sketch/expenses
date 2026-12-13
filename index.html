@@ -52,10 +52,11 @@
 
 
 .account-divider{height:1px;background:var(--edge);margin:12px 0}
-.account-cutoff{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.account-cutoff{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
 .account-cutoff small{font-size:13px;color:var(--soft)}
-.cutoff-pill{display:inline-flex;align-items:center;justify-content:center;min-width:74px;padding:7px 12px;border-radius:999px;background:#77f0db1a;border:1px solid #77f0db55;color:var(--aqua);font-weight:800;line-height:1}
-.cutoff-pill.warning{background:#ffb4ca1c;border-color:#ffb4ca66;color:var(--rose)}
+.account-cutoff .dash{color:var(--soft)}
+.cutoff-value{font-size:13px;font-weight:800;color:var(--aqua);line-height:1}
+.cutoff-value.warning{color:var(--rose)}
 
 </style>
 </head>
@@ -371,7 +372,8 @@ function render(){
       const meta=el('div','account-cutoff');
       meta.append(
         el('small','','Días restantes'),
-        el('span','cutoff-pill'+(countdown.warning?' warning':''),countdown.days+' días')
+        el('span','dash','-'),
+        el('span','cutoff-value'+(countdown.warning?' warning':''),String(countdown.days))
       );
       open.append(meta);
     }
